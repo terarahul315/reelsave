@@ -1,5 +1,5 @@
 /* ==========================================================
-   REELSAVE — PRO JS (CAROUSEL + PHOTO + CAPTION + HISTORY)
+   REELSAVE — PRO JS (UPDATED FOR API MP3 EXTRACTION)
 ============================================================= */
 
 if ("serviceWorker" in navigator) {
@@ -18,6 +18,15 @@ function switchCategory(type) {
     const urlInput = document.getElementById("urlInput");
     const headingIcon = document.getElementById("headingIcon");
     const stepsHeading = document.getElementById("stepsHeading");
+
+    if (urlInput) urlInput.value = ""; 
+    
+    if (typeof resetDownloaderUI === 'function') {
+        const resultContainer = document.getElementById("resultContainer");
+        if (resultContainer && !resultContainer.classList.contains("hidden")) {
+            resetDownloaderUI();
+        }
+    }
 
     document.querySelectorAll(".tab-chip").forEach(t => t.classList.remove("active"));
     document.querySelectorAll(".nav-icon-circle").forEach(i => i.classList.remove("active"));
@@ -159,6 +168,35 @@ document.addEventListener("DOMContentLoaded", () => {
         return data.caption || data.title || "";
     }
 
+    // NAYA FUNCTION: API se MP3 Link nikalne ke liye
+    function extractAudioUrl(data) {
+        // Ye check karega ki aapki API kis naam se audio link bhej rahi hai
+        const possibleKeys = ['audio_url', 'mp3', 'audio', 'music_url', 'play_url'];
+        
+        // 1. Check direct object
+        for (let key of possibleKeys) {
+            if (data[key]) return data[key];
+        }
+        
+        // 2. Check data.data object
+        if (data.data && typeof data.data === "object" && !Array.isArray(data.data)) {
+            for (let key of possibleKeys) {
+                if (data.data[key]) return data.data[key];
+            }
+        }
+        
+        // 3. Check inside array (if API sends array of media)
+        if (data.data && Array.isArray(data.data)) {
+            for (let item of data.data) {
+                for (let key of possibleKeys) {
+                    if (item[key]) return item[key];
+                }
+            }
+        }
+        
+        return null; 
+    }
+
     // RECENT DOWNLOADS HISTORY
     function saveToHistory(url) {
         try {
@@ -185,6 +223,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const box = document.createElement("div");
         box.id = "recentHistoryBox";
         box.className = "recent-history-box";
+        
         box.innerHTML = `
             <div class="recent-header">
                 <span>🕒 Recent Links</span>
@@ -193,8 +232,8 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="recent-list">
                 ${history.map(link => `
                     <div class="recent-item">
-                        <span class="recent-url">${link}</span>
-                        <button type="button" class="recent-reload-btn" data-url="${link}">Load</button>
+                        <span class="recent-url">${link.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</span>
+                        <button type="button" class="recent-reload-btn" data-url="${link.replace(/"/g, '&quot;')}">Load</button>
                     </div>
                 `).join("")}
             </div>
@@ -245,7 +284,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (form) {
         form.addEventListener("submit", async (event) => {
             event.preventDefault();
-            resetResult();
+            resetResult(); 
 
             const enteredLink = urlInput.value.trim();
 
@@ -273,6 +312,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 const mediaItems = extractMediaItems(data);
                 const captionText = extractCaption(data);
+                const audioUrl = extractAudioUrl(data); // Yahan API se MP3 link nikal rahe hain
 
                 if (mediaItems.length === 0) {
                     throw new Error("Media not found. Please verify the post is from a public account.");
@@ -317,9 +357,17 @@ document.addEventListener("DOMContentLoaded", () => {
                         downloadServer2.href = videoUrl;
                         downloadServer2.download = "ReelSave_HD_Video.mp4";
                     }
+                    
+                    // ASLI MP3 LOGIC YAHAN LAGA HAI
                     if (downloadAudioBtn) {
-                        downloadAudioBtn.href = videoUrl;
-                        downloadAudioBtn.download = "ReelSave_Audio.mp3";
+                        if (audioUrl) {
+                            downloadAudioBtn.href = audioUrl;
+                            downloadAudioBtn.download = "ReelSave_Audio.mp3";
+                            downloadAudioBtn.classList.remove("hidden"); // Show button
+                        } else {
+                            // Agar API ne audio link nahi diya toh button hide kar do
+                            downloadAudioBtn.classList.add("hidden");
+                        }
                     }
                 }
 
