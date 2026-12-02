@@ -1,4 +1,4 @@
-const CACHE_NAME = "reelsave-v3";
+const CACHE_NAME = "reelsave-v4";
 
 // Network-First: Pehle Internet se Naya Code Lao
 self.addEventListener("fetch", (event) => {
