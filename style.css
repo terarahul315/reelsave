@@ -1,7 +1,7 @@
 /* =====================================================
-   REELSAVE — AESTHETIC 3D UI BUTTONS & GLASSMORPHISM
-   Responsive for Desktop, Tablet & Mobile
+   REELSAVE — AESTHETIC 3D ROSE GLASSMORPHISM THEME
    Blush Pink + Hot Rose + Deep Plum-Berry
+   Tactile 3D Glossy Pill Buttons + Smooth Animations
 ===================================================== */
 
 :root {
@@ -16,35 +16,29 @@
     --accent: #EC4899;
     --secondary: #F9A8D4;
     --card-bg: rgba(255, 255, 255, 0.58);
-    --border: rgba(255, 255, 255, 0.78);
-    --shadow-light: rgba(255, 255, 255, 0.94);
+    --card-bg-strong: rgba(255, 255, 255, 0.78);
+    --border: rgba(255, 255, 255, 0.72);
+    --border-pink: rgba(236, 72, 153, 0.24);
+    --shadow-light: rgba(255, 255, 255, 0.92);
     --shadow-dark: rgba(109, 13, 63, 0.14);
 
+    /* 3D GLOSSY PILL SHADOWS */
     --pill: 999px;
-    --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-
-    /* TACTILE 3D GLOSSY PILL SYSTEM */
-    --ui-3d-bevel:
-        inset 0 2px 2px rgba(255, 255, 255, 0.75),
-        inset 0 -4px 6px rgba(109, 13, 63, 0.22);
-    --ui-3d-white:
-        0 8px 18px -4px rgba(109, 13, 63, 0.16),
-        0 2px 4px rgba(109, 13, 63, 0.08),
-        inset 0 2px 2px rgba(255, 255, 255, 0.98),
-        inset 0 -3px 5px rgba(236, 72, 153, 0.12);
-    --ui-3d-pink:
-        0 12px 28px -5px rgba(236, 72, 153, 0.55),
-        0 4px 10px rgba(109, 13, 63, 0.18),
-        inset 0 2px 2px rgba(255, 255, 255, 0.65),
-        inset 0 -4px 7px rgba(157, 23, 77, 0.35);
-    --ui-3d-plum:
-        0 12px 28px -5px rgba(109, 13, 63, 0.50),
-        0 4px 10px rgba(74, 7, 42, 0.22),
-        inset 0 2px 2px rgba(255, 255, 255, 0.36),
-        inset 0 -4px 7px rgba(42, 3, 24, 0.45);
+    --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    --pill-inset:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.65),
+        inset 0 -3px 6px rgba(109, 13, 63, 0.16);
+    --pill-shadow-pink:
+        0 10px 26px -5px rgba(236, 72, 153, 0.48),
+        0 4px 10px rgba(109, 13, 63, 0.14);
+    --pill-shadow-plum:
+        0 12px 28px -6px rgba(109, 13, 63, 0.45),
+        0 4px 10px rgba(109, 13, 63, 0.18);
+    --pill-shadow-soft:
+        0 8px 20px -5px rgba(109, 13, 63, 0.14),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
 }
 
-/* 1. RESET & BASE */
 * {
     margin: 0;
     padding: 0;
@@ -53,7 +47,6 @@
 
 html {
     scroll-behavior: smooth;
-    -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -71,11 +64,10 @@ body {
     line-height: 1.6;
 }
 
-button, input { font: inherit; max-width: 100%; }
+button, input { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 a { color: inherit; text-decoration: none; }
 button { cursor: pointer; }
-img, svg, video { max-width: 100%; }
 
 button:focus-visible,
 a:focus-visible,
@@ -84,7 +76,7 @@ input:focus-visible {
     outline-offset: 3px;
 }
 
-/* 2. ANIMATIONS */
+/* ANIMATIONS */
 @keyframes auroraFloat {
     0% { transform: translate(0, 0) scale(1); }
     50% { transform: translate(28px, -20px) scale(1.1); }
@@ -106,7 +98,7 @@ input:focus-visible {
     50% { background-position: 100% 50%; }
 }
 
-/* 3. AMBIENT BACKGROUND */
+/* AMBIENT BACKGROUND */
 .ambient {
     position: fixed;
     border-radius: 50%;
@@ -135,25 +127,25 @@ input:focus-visible {
     animation-delay: 2.5s;
 }
 
-/* 4. HEADER / NAVBAR */
+/* HEADER / NAVBAR */
 .navbar {
     position: sticky;
     top: 0;
     z-index: 30;
     width: 100%;
-    max-width: 1160px;
+    max-width: 1120px;
     margin: 0 auto;
-    padding: 14px 24px;
+    padding: 15px 22px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
-    background: rgba(255, 245, 250, 0.62);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.80);
-    border-radius: 0 0 24px 24px;
-    box-shadow: 0 10px 30px rgba(109, 13, 63, 0.07);
+    gap: 12px;
+    background: rgba(255, 245, 250, 0.56);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.72);
+    border-radius: 0 0 22px 22px;
+    box-shadow: 0 8px 26px rgba(109, 13, 63, 0.06);
 }
 
 .brand {
@@ -174,7 +166,9 @@ input:focus-visible {
     align-items: center;
     justify-content: center;
     border-radius: 14px;
-    box-shadow: var(--ui-3d-pink);
+    box-shadow:
+        0 8px 20px -4px rgba(236, 72, 153, 0.35),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.65);
     transition: var(--transition);
 }
 
@@ -183,7 +177,6 @@ input:focus-visible {
 }
 
 .brand-icon svg { width: 100%; height: 100%; }
-
 .brand-highlight {
     background: linear-gradient(120deg, #EC4899, #6D0D3F);
     -webkit-background-clip: text;
@@ -193,40 +186,35 @@ input:focus-visible {
 
 .nav-icons-bar {
     display: flex;
-    align-items: center;
     gap: 10px;
 }
 
 .nav-icon-circle {
-    width: 44px;
-    height: 44px;
+    width: 43px;
+    height: 43px;
     border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.90);
+    border: 1px solid rgba(255, 255, 255, 0.88);
     background: linear-gradient(145deg, #ffffff, #FCE7F3);
     color: var(--text-muted);
-    font-size: 16px;
+    font-size: 15px;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: var(--ui-3d-white);
+    box-shadow: var(--pill-shadow-soft);
     transition: var(--transition);
 }
 
 .nav-icon-circle:hover {
-    transform: translateY(-3px) scale(1.06);
+    transform: translateY(-2.5px) scale(1.05);
     color: var(--primary);
-    box-shadow: var(--ui-3d-pink);
+    box-shadow: var(--pill-shadow-pink);
 }
 
 .nav-icon-circle.active {
     background: linear-gradient(135deg, #F472B6, #EC4899);
     color: #ffffff;
-    border-color: rgba(255, 255, 255, 0.65);
-    box-shadow: var(--ui-3d-pink);
-}
-
-.nav-icon-circle:active {
-    transform: translateY(1px) scale(0.94);
+    border-color: rgba(255, 255, 255, 0.55);
+    box-shadow: var(--pill-shadow-pink), var(--pill-inset);
 }
 
 .header-actions {
@@ -236,14 +224,14 @@ input:focus-visible {
 }
 
 .install-btn {
-    border: 1px solid rgba(255, 255, 255, 0.90);
+    border: 1px solid rgba(255, 255, 255, 0.85);
     background: linear-gradient(145deg, #ffffff, #FCE7F3);
     color: var(--primary);
     border-radius: var(--pill);
     padding: 10px 18px;
     font-size: 13px;
     font-weight: 800;
-    box-shadow: var(--ui-3d-white);
+    box-shadow: var(--pill-shadow-soft);
     transition: var(--transition);
 }
 
@@ -251,35 +239,30 @@ input:focus-visible {
     transform: translateY(-2.5px);
     background: linear-gradient(135deg, #EC4899, #6D0D3F);
     color: #ffffff;
-    border-color: rgba(255, 255, 255, 0.55);
-    box-shadow: var(--ui-3d-pink);
+    box-shadow: var(--pill-shadow-pink);
 }
 
-.install-btn:active {
-    transform: translateY(1px) scale(0.95);
-}
-
-/* 5. MAIN LAYOUT */
+/* MAIN LAYOUT */
 .main-wrapper {
     width: 100%;
-    max-width: 1120px;
-    padding: 0 22px;
+    max-width: 1080px;
+    padding: 0 18px;
     margin: auto;
 }
 
 .hero {
     text-align: center;
-    padding-top: 38px;
+    padding-top: 34px;
 }
 
-/* 6. 3D GLOSSY PILL CATEGORY TABS */
+/* 3D GLOSSY PILL TABS */
 .category-tabs-container {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 12px;
+    gap: 11px;
     margin: 0 auto 24px;
-    max-width: 680px;
+    max-width: 640px;
 }
 
 .tab-chip {
@@ -287,36 +270,35 @@ input:focus-visible {
     overflow: hidden;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
     gap: 7px;
-    padding: 11px 22px;
+    padding: 11px 20px;
     border-radius: var(--pill);
-    border: 1px solid rgba(255, 255, 255, 0.92);
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(252, 231, 243, 0.78));
+    border: 1px solid rgba(255, 255, 255, 0.90);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(252, 231, 243, 0.72));
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     color: var(--text);
     font-size: 13px;
-    font-weight: 800;
-    box-shadow: var(--ui-3d-white);
+    font-weight: 750;
+    box-shadow: var(--pill-shadow-soft);
     transition: var(--transition);
 }
 
 .tab-chip:hover {
     transform: translateY(-3px);
     color: var(--primary);
-    box-shadow: 0 12px 24px -6px rgba(236, 72, 153, 0.34), var(--ui-3d-bevel);
+    box-shadow: 0 12px 24px -6px rgba(236, 72, 153, 0.28);
 }
 
 .tab-chip:active {
-    transform: translateY(1px) scale(0.95);
+    transform: scale(0.96);
 }
 
 .tab-chip.active {
     background: linear-gradient(135deg, #F472B6 0%, #EC4899 55%, #DB2777 100%);
     color: #ffffff;
-    border-color: rgba(255, 255, 255, 0.65);
-    box-shadow: var(--ui-3d-pink);
+    border-color: rgba(255, 255, 255, 0.55);
+    box-shadow: var(--pill-shadow-pink), var(--pill-inset);
 }
 
 .tab-chip.active::after {
@@ -324,14 +306,14 @@ input:focus-visible {
     position: absolute;
     inset: 0;
     width: 45%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
     animation: shimmerSweep 3.8s ease-in-out infinite;
     pointer-events: none;
 }
 
 .hero h1 {
     margin-top: 8px;
-    font-size: clamp(32px, 5.8vw, 62px);
+    font-size: clamp(33px, 6vw, 60px);
     line-height: 1.12;
     letter-spacing: -1.6px;
     font-weight: 900;
@@ -348,36 +330,36 @@ input:focus-visible {
 }
 
 .hero-description {
-    max-width: 580px;
-    margin: 14px auto 30px;
+    max-width: 560px;
+    margin: 14px auto 28px;
     color: var(--text-muted);
-    font-size: clamp(14px, 2vw, 16px);
+    font-size: 15px;
 }
 
-/* 7. GLASSMORPHISM DOWNLOADER CARD */
+/* GLASSMORPHISM DOWNLOADER CARD */
 .downloader-card {
-    max-width: 680px;
+    max-width: 650px;
     margin: auto;
-    padding: 30px;
+    padding: 28px;
     text-align: left;
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.74), rgba(252, 231, 243, 0.58));
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(252, 231, 243, 0.56));
     backdrop-filter: blur(22px);
     -webkit-backdrop-filter: blur(22px);
-    border: 1.5px solid rgba(255, 255, 255, 0.90);
+    border: 1.5px solid rgba(255, 255, 255, 0.88);
     border-radius: 28px;
     box-shadow:
-        0 24px 56px rgba(109, 13, 63, 0.14),
+        0 24px 55px rgba(109, 13, 63, 0.14),
         0 0 32px rgba(236, 72, 153, 0.10),
-        inset 0 2px 2px rgba(255, 255, 255, 0.96);
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
     transition: var(--transition);
 }
 
 .downloader-card:hover {
-    border-color: rgba(236, 72, 153, 0.36);
+    border-color: rgba(236, 72, 153, 0.35);
     box-shadow:
-        0 28px 64px rgba(109, 13, 63, 0.18),
-        0 0 40px rgba(236, 72, 153, 0.16),
-        inset 0 2px 2px rgba(255, 255, 255, 0.98);
+        0 28px 62px rgba(109, 13, 63, 0.17),
+        0 0 38px rgba(236, 72, 153, 0.15),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.98);
 }
 
 .card-heading {
@@ -393,11 +375,13 @@ input:focus-visible {
     display: grid;
     place-items: center;
     border-radius: 16px;
-    background: linear-gradient(135deg, #F9A8D4, #EC4899);
+    background: linear-gradient(135deg, #F9A8D4, #F472B6);
     color: #ffffff;
     font-size: 20px;
     flex-shrink: 0;
-    box-shadow: var(--ui-3d-pink);
+    box-shadow:
+        0 8px 18px -4px rgba(236, 72, 153, 0.42),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.65);
 }
 
 .card-heading h2 { font-size: 18px; font-weight: 850; color: var(--primary); }
@@ -409,10 +393,10 @@ input:focus-visible {
     gap: 8px;
     width: 100%;
     min-height: 58px;
-    padding: 6px 8px 6px 18px;
+    padding: 6px 8px 6px 16px;
     border: 1.5px solid rgba(236, 72, 153, 0.22);
     border-radius: var(--pill);
-    background: rgba(255, 255, 255, 0.90);
+    background: rgba(255, 255, 255, 0.88);
     box-shadow:
         inset 0 2px 6px rgba(109, 13, 63, 0.05),
         0 6px 18px rgba(109, 13, 63, 0.05);
@@ -426,7 +410,7 @@ input:focus-visible {
         inset 0 2px 6px rgba(109, 13, 63, 0.04);
 }
 
-.link-icon { font-size: 16px; opacity: 0.85; flex-shrink: 0; }
+.link-icon { font-size: 16px; opacity: 0.85; }
 
 .input-container input {
     width: 100%;
@@ -436,37 +420,32 @@ input:focus-visible {
     background: transparent;
     color: var(--text);
     font-size: 14px;
-    font-weight: 550;
+    font-weight: 500;
 }
 
 .input-container input::placeholder { color: #ad8998; }
 
 .paste-btn {
     flex-shrink: 0;
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    justify-content: center;
     gap: 5px;
-    border: 1px solid rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.90);
     border-radius: var(--pill);
-    padding: 10px 17px;
+    padding: 10px 16px;
     background: linear-gradient(145deg, #FFF5FA, #FBCFE8);
     color: var(--primary);
     font-size: 13px;
-    font-weight: 850;
-    box-shadow: var(--ui-3d-white);
+    font-weight: 800;
+    box-shadow: var(--pill-shadow-soft);
     transition: var(--transition);
 }
 
 .paste-btn:hover {
     transform: translateY(-2px);
-    background: linear-gradient(135deg, #F472B6, #EC4899);
+    background: linear-gradient(135deg, #F9A8D4, #F472B6);
     color: #ffffff;
-    box-shadow: var(--ui-3d-pink);
-}
-
-.paste-btn:active {
-    transform: translateY(1px) scale(0.95);
+    box-shadow: var(--pill-shadow-pink);
 }
 
 .download-btn {
@@ -475,19 +454,21 @@ input:focus-visible {
     width: 100%;
     min-height: 54px;
     margin-top: 16px;
-    padding: 14px 20px;
+    padding: 13px 20px;
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.34);
+    border: 1px solid rgba(255, 255, 255, 0.30);
     border-radius: var(--pill);
     background: linear-gradient(135deg, #7B1148 0%, #580932 100%);
     color: #ffffff;
     font-size: 15px;
     font-weight: 850;
     letter-spacing: 0.4px;
-    box-shadow: var(--ui-3d-plum);
+    box-shadow:
+        var(--pill-shadow-plum),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.34);
     transition: var(--transition);
 }
 
@@ -496,7 +477,7 @@ input:focus-visible {
     position: absolute;
     inset: 0;
     width: 45%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
     transform: translateX(-140%) skewX(-22deg);
     transition: transform 0.65s ease;
     pointer-events: none;
@@ -505,7 +486,7 @@ input:focus-visible {
 .download-btn:hover:not(:disabled) {
     transform: translateY(-2.5px) scale(1.01);
     background: linear-gradient(135deg, #EC4899 0%, #6D0D3F 100%);
-    box-shadow: var(--ui-3d-pink);
+    box-shadow: var(--pill-shadow-pink), var(--pill-inset);
 }
 
 .download-btn:hover:not(:disabled)::after {
@@ -513,7 +494,7 @@ input:focus-visible {
 }
 
 .download-btn:active:not(:disabled) {
-    transform: translateY(1px) scale(0.97);
+    transform: scale(0.97);
 }
 
 .download-btn:disabled {
@@ -534,82 +515,74 @@ input:focus-visible {
     margin-top: 18px;
     color: var(--text-muted);
     font-size: 12px;
-    text-align: center;
 }
 
-/* 8. RESULT CARD & 3D SERVER PILL BUTTONS */
+/* RESULT CARD */
 .result-modern-card {
     margin-top: 22px;
-    background: rgba(255, 255, 255, 0.82);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1.5px solid rgba(255, 255, 255, 0.92);
-    border-radius: 24px;
-    padding: 22px 18px;
+    background: rgba(255, 255, 255, 0.80);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.90);
+    border-radius: 22px;
+    padding: 20px 16px;
     text-align: center;
-    box-shadow: 0 16px 40px rgba(109, 13, 63, 0.11);
+    box-shadow: 0 14px 36px rgba(109, 13, 63, 0.10);
     animation: cardPop 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .video-wrapper {
     width: 100%;
-    max-width: 340px;
+    max-width: 320px;
     margin: 0 auto 18px;
-    border-radius: 18px;
+    border-radius: 16px;
     overflow: hidden;
     background: #1a0b12;
-    box-shadow: 0 12px 28px rgba(109, 13, 63, 0.20);
+    box-shadow: 0 10px 26px rgba(109, 13, 63, 0.18);
 }
 
-.video-wrapper video {
-    width: 100%;
-    max-height: 440px;
-    display: block;
-    object-fit: contain;
-}
+.video-wrapper video { width: 100%; max-height: 420px; display: block; object-fit: contain; }
 
 .download-action-group {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    max-width: 360px;
+    max-width: 340px;
     margin: 0 auto;
 }
 
 .btn-server {
-    position: relative;
-    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-height: 48px;
-    padding: 13px 20px;
-    border: 1px solid rgba(255, 255, 255, 0.48);
+    padding: 14px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.42);
     border-radius: var(--pill);
     font-size: 13.5px;
     font-weight: 850;
-    letter-spacing: 0.25px;
+    letter-spacing: 0.2px;
     color: #ffffff;
+    box-shadow: var(--pill-inset);
     transition: var(--transition);
 }
 
 .btn-primary {
     background: linear-gradient(135deg, #F472B6 0%, #EC4899 100%);
-    box-shadow: var(--ui-3d-pink);
+    box-shadow: var(--pill-shadow-pink), var(--pill-inset);
 }
 
 .btn-secondary {
     background: linear-gradient(135deg, #7B1148 0%, #580932 100%);
-    box-shadow: var(--ui-3d-plum);
+    box-shadow: var(--pill-shadow-plum), var(--pill-inset);
 }
 
 .btn-audio {
-    background: linear-gradient(135deg, #FBCFE8 0%, #F472B6 100%);
+    background: linear-gradient(135deg, #FBCFE8 0%, #F9A8D4 100%);
     color: var(--primary);
     box-shadow:
-        0 10px 24px -5px rgba(244, 114, 182, 0.55),
-        var(--ui-3d-bevel);
+        0 10px 24px -5px rgba(249, 168, 212, 0.68),
+        var(--pill-inset);
 }
 
 .btn-server:hover {
@@ -618,7 +591,7 @@ input:focus-visible {
 }
 
 .btn-server:active {
-    transform: translateY(1px) scale(0.96);
+    transform: scale(0.96);
 }
 
 .btn-download-again {
@@ -631,47 +604,13 @@ input:focus-visible {
     margin-top: 6px;
 }
 
-/* 9. RECENT LINKS CHIPS & LOAD/CLEAR 3D BUTTONS */
-.recent-links,
-#recentLinks {
-    margin-top: 18px;
-    font-size: 13px;
-    color: var(--text-muted);
-    word-break: break-all;
-}
-
-.recent-links button,
-#recentLinks button {
-    padding: 5px 13px;
-    margin-left: 6px;
-    border-radius: var(--pill);
-    border: 1px solid rgba(255, 255, 255, 0.90);
-    background: linear-gradient(145deg, #ffffff, #FCE7F3);
-    color: var(--primary);
-    font-size: 12px;
-    font-weight: 800;
-    box-shadow: var(--ui-3d-white);
-    transition: var(--transition);
-}
-
-.recent-links button:hover,
-#recentLinks button:hover {
-    background: linear-gradient(135deg, #F472B6, #EC4899);
-    color: #ffffff;
-    transform: translateY(-1.5px);
-}
-
-/* 10. STEPS & FAQ */
+/* STEPS & FAQ */
 .how-section, .faq-section { padding-top: 72px; }
 .section-intro { text-align: center; margin-bottom: 30px; }
 .section-label { color: var(--accent); font-size: 11px; font-weight: 850; letter-spacing: 2px; }
 .section-intro h2 { margin-top: 8px; font-size: clamp(24px, 4vw, 34px); color: var(--primary); letter-spacing: -0.8px; }
 
-.steps-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-}
+.steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 
 .step-card {
     position: relative;
@@ -681,10 +620,10 @@ input:focus-visible {
     background: var(--card-bg);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.85);
     box-shadow:
         0 14px 32px rgba(109, 13, 63, 0.08),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.92);
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.90);
     transition: var(--transition);
     display: flex;
     flex-direction: column;
@@ -712,7 +651,7 @@ input:focus-visible {
 .step-card h3 { font-size: 16px; margin-bottom: 6px; color: var(--primary); font-weight: 800; }
 .step-card p { color: var(--text-muted); font-size: 13px; }
 
-.faq-list { max-width: 760px; margin: auto; display: grid; gap: 12px; }
+.faq-list { max-width: 750px; margin: auto; display: grid; gap: 12px; }
 
 .faq-card {
     overflow: hidden;
@@ -720,13 +659,13 @@ input:focus-visible {
     background: var(--card-bg);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.85);
     box-shadow: 0 8px 22px rgba(109, 13, 63, 0.06);
     transition: var(--transition);
 }
 
 .faq-card.active {
-    border-color: rgba(236, 72, 153, 0.36);
+    border-color: rgba(236, 72, 153, 0.35);
     box-shadow: 0 12px 28px rgba(236, 72, 153, 0.12);
 }
 
@@ -745,29 +684,29 @@ input:focus-visible {
     font-weight: 750;
 }
 
-.faq-toggle span { color: var(--accent); font-size: 22px; transition: transform 0.3s; flex-shrink: 0; }
+.faq-toggle span { color: var(--accent); font-size: 22px; transition: transform 0.3s; }
 .faq-card.active .faq-toggle span { transform: rotate(45deg); }
 .faq-answer { display: none; padding: 0 20px 18px; color: var(--text-muted); font-size: 14px; }
 .faq-card.active .faq-answer { display: block; animation: cardPop 0.25s ease; }
 
-/* 11. FOLLOW US 3D GLOSSY SOCIAL BUTTONS */
+/* FOLLOW US 3D GLOSSY SOCIAL BUTTONS */
 .follow-section {
-    max-width: 680px;
+    max-width: 650px;
     margin: 60px auto 0;
-    padding: 26px 24px;
-    border-radius: 26px;
+    padding: 24px;
+    border-radius: 24px;
     background: var(--card-bg);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1.5px solid rgba(255, 255, 255, 0.88);
-    box-shadow: 0 14px 36px rgba(109, 13, 63, 0.09);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 14px 32px rgba(109, 13, 63, 0.08);
     text-align: center;
 }
 
 .follow-title {
     font-size: 18px;
     color: var(--primary);
-    margin-bottom: 18px;
+    margin-bottom: 16px;
     font-weight: 850;
 }
 
@@ -783,14 +722,14 @@ input:focus-visible {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-height: 46px;
-    padding: 12px 24px;
+    padding: 12px 22px;
     border-radius: var(--pill);
-    border: 1px solid rgba(255, 255, 255, 0.48);
+    border: 1px solid rgba(255, 255, 255, 0.45);
     font-size: 14px;
     font-weight: 800;
     color: #fff;
     text-decoration: none;
+    box-shadow: var(--pill-inset);
     transition: var(--transition);
 }
 
@@ -799,36 +738,32 @@ input:focus-visible {
     filter: brightness(1.06);
 }
 
-.social-btn:active {
-    transform: translateY(1px) scale(0.96);
-}
-
 .btn-instagram {
     background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-    box-shadow: 0 10px 24px -5px rgba(220, 39, 67, 0.48), var(--ui-3d-bevel);
+    box-shadow: 0 10px 24px -5px rgba(220, 39, 67, 0.45), var(--pill-inset);
 }
 
 .btn-youtube {
     background: linear-gradient(135deg, #ff3b3b, #dc2626);
-    box-shadow: 0 10px 24px -5px rgba(220, 38, 38, 0.46), var(--ui-3d-bevel);
+    box-shadow: 0 10px 24px -5px rgba(220, 38, 38, 0.45), var(--pill-inset);
 }
 
 .btn-whatsapp {
     background: linear-gradient(135deg, #34d399, #16a34a);
-    box-shadow: 0 10px 24px -5px rgba(22, 163, 74, 0.44), var(--ui-3d-bevel);
+    box-shadow: 0 10px 24px -5px rgba(22, 163, 74, 0.42), var(--pill-inset);
 }
 
-/* 12. FOOTER */
+/* FOOTER */
 .footer {
-    margin-top: 68px;
-    padding: 40px 22px 24px;
-    background: rgba(255, 255, 255, 0.68);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border-top: 1px solid rgba(255, 255, 255, 0.88);
+    margin-top: 64px;
+    padding: 40px 20px 22px;
+    background: rgba(255, 255, 255, 0.66);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(255, 255, 255, 0.85);
 }
 
-.footer-inner, .footer-bottom { max-width: 1120px; margin: auto; }
+.footer-inner, .footer-bottom { max-width: 1080px; margin: auto; }
 .footer-description { margin-top: 10px; color: var(--text-muted); font-size: 13px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 16px; }
 .footer-links a { color: var(--text-muted); font-size: 13px; font-weight: 650; transition: var(--transition); }
@@ -845,172 +780,23 @@ input:focus-visible {
     font-size: 11px;
 }
 
-/* =====================================================
-   13. DESKTOP, TABLET & MOBILE RESPONSIVE BREAKPOINTS
-===================================================== */
-
-/* LARGE DESKTOP (1200px+) */
-@media (min-width: 1200px) {
-    .hero {
-        padding-top: 46px;
-    }
-
-    .downloader-card {
-        max-width: 700px;
-        padding: 34px;
-    }
+/* MOBILE & TABLET */
+@media (max-width: 800px) {
+    .steps-grid { grid-template-columns: 1fr; }
 }
 
-/* TABLET (<= 900px) */
-@media (max-width: 900px) {
-    .navbar {
-        padding: 14px 18px;
-    }
-
-    .steps-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .how-section, .faq-section {
-        padding-top: 56px;
-    }
+@media (max-width: 560px) {
+    .navbar { padding: 13px 16px; border-radius: 0 0 18px 18px; }
+    .nav-icons-bar { display: none; }
+    .hero { padding-top: 22px; }
+    .tab-chip { padding: 10px 15px; font-size: 12px; }
+    .downloader-card { padding: 20px 16px; border-radius: 24px; }
+    .input-container { padding: 5px 6px 5px 12px; }
+    .social-btn { width: 100%; }
+    .footer-bottom { flex-direction: column; }
 }
 
-/* MOBILE (<= 600px) */
-@media (max-width: 600px) {
-    .navbar {
-        padding: 12px 15px;
-        border-radius: 0 0 18px 18px;
-    }
-
-    .brand {
-        font-size: 20px;
-    }
-
-    .brand-icon {
-        width: 36px;
-        height: 36px;
-    }
-
-    .nav-icons-bar {
-        display: none;
-    }
-
-    .install-btn {
-        padding: 8px 14px;
-        font-size: 12px;
-    }
-
-    .main-wrapper {
-        padding: 0 14px;
-    }
-
-    .hero {
-        padding-top: 20px;
-    }
-
-    .category-tabs-container {
-        gap: 8px;
-        margin-bottom: 18px;
-    }
-
-    .tab-chip {
-        padding: 9px 14px;
-        font-size: 12px;
-    }
-
-    .hero-description {
-        font-size: 13.5px;
-        margin: 12px auto 22px;
-    }
-
-    .downloader-card {
-        padding: 20px 15px;
-        border-radius: 22px;
-    }
-
-    .card-heading {
-        gap: 11px;
-        margin-bottom: 14px;
-    }
-
-    .heading-icon {
-        width: 40px;
-        height: 40px;
-        border-radius: 13px;
-        font-size: 18px;
-    }
-
-    .card-heading h2 { font-size: 16px; }
-    .card-heading p { font-size: 12px; }
-
-    .input-container {
-        min-height: 52px;
-        padding: 5px 6px 5px 12px;
-    }
-
-    .input-container input {
-        font-size: 13.5px;
-    }
-
-    .paste-btn {
-        padding: 9px 13px;
-        font-size: 12px;
-    }
-
-    .download-btn {
-        min-height: 50px;
-        font-size: 14px;
-    }
-
-    .steps-grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
-    }
-
-    .step-card {
-        padding: 20px 18px;
-    }
-
-    .follow-section {
-        margin-top: 44px;
-        padding: 20px 16px;
-        border-radius: 22px;
-    }
-
-    .social-btn {
-        width: 100%;
-    }
-
-    .footer {
-        margin-top: 48px;
-        padding: 32px 16px 20px;
-    }
-
-    .footer-bottom {
-        flex-direction: column;
-        text-align: center;
-    }
-}
-
-/* SMALL PHONES (<= 380px) */
-@media (max-width: 380px) {
-    .tab-chip {
-        padding: 8px 11px;
-        font-size: 11px;
-    }
-
-    .hero h1 {
-        font-size: 29px;
-    }
-
-    .btn-server {
-        font-size: 12.5px;
-        padding: 12px 14px;
-    }
-}
-
-/* 14. REDUCED MOTION ACCESSIBILITY */
+/* REDUCED MOTION ACCESSIBILITY */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         scroll-behavior: auto !important;
@@ -1018,4 +804,4 @@ input:focus-visible {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
-   }
+                     }
