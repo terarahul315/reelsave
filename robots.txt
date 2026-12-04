@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://reelsave.vercel.app/sitemap.xml
+Sitemap: https://reelsave-rouge.vercel.app/sitemap.xml
+
