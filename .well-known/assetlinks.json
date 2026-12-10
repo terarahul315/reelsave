@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.reelsave_rouge.twa",
+        "sha256_cert_fingerprints": ["79:BA:54:2F:BA:C5:82:59:62:E0:CA:C2:07:10:6D:55:76:F1:EF:C7:F9:32:46:77:0E:43:7F:C2:D1:CF:22:7E"]
+      }
+    }]
